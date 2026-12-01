@@ -1,0 +1,241 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#11536d"><title>Equilibra · 1.01</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#193449;background:#f2f6fa}*{box-sizing:border-box}body{margin:0}header{background:#11536d;color:white;padding:16px}header .inner{max-width:960px;margin:auto;display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:1.3rem;margin:0}h2{font-size:1.08rem;margin:0 0 14px}h3{font-size:.97rem;margin:14px 0 9px}main{max-width:960px;margin:auto;padding:14px}label{display:block;font-weight:650;font-size:.88rem;margin:0 0 6px;text-align:left}input,select,button{font:inherit;border:1px solid #b7cad4;border-radius:9px;padding:10px;min-width:0}input,select{width:100%;background:white;color:#193449}button{background:#e8f3f8;color:#11536d;cursor:pointer;font-weight:650}button.primary{background:#11617d;color:white;border-color:#11617d}button.danger{background:#fff1f1;color:#a12f39;border-color:#f0c7c7}button.small{font-size:.82rem;padding:6px 9px}.card{background:white;border-radius:15px;padding:19px;margin:14px 0;box-shadow:0 3px 14px #163b5410}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:white;border-radius:12px;padding:5px;position:sticky;top:0;z-index:2;box-shadow:0 2px 9px #163b5410}.tab{border:0;background:transparent;padding:11px 3px;font-size:.9rem}.tab.active{background:#11536d;color:white}.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}.weight-row{display:flex;gap:8px;width:100%;align-items:stretch}.weight-row button{flex:0 0 52px;font-size:1.35rem}.weight-row input{flex:1;width:1px;font-size:1.18rem;text-align:center;font-weight:650}.actions{display:flex;gap:9px;margin-top:13px}.actions>*{flex:1}.muted,small{color:#667f8f}.muted{font-size:.88rem}.stat{font-size:1.45rem;color:#11617d;font-weight:750}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:15px}.table-wrap{overflow-x:auto}.table-wrap.full{max-height:340px;overflow:auto;border:1px solid #e3ebf0;border-radius:9px}table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{padding:9px 7px;border-bottom:1px solid #e4ecf0;text-align:left;white-space:nowrap}th{background:white;position:sticky;top:0}td:last-child{text-align:right}.linkbtn{border:0;background:none;color:#11617d;padding:9px 0;text-decoration:underline}.hidden{display:none!important}.note{background:#eef5f8;border-radius:9px;padding:11px;font-size:.86rem;color:#3b6174}.band-legend{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.band-legend span{font-size:.76rem;padding:5px 8px;border-radius:6px}.pill{display:inline-block;border-radius:6px;padding:4px 8px;font-weight:700;font-size:.85rem}svg{width:100%;height:auto;min-height:220px}#chart text{font-size:11px;fill:#526c7b}.file-label{border:1px dashed #9eb9c7;padding:10px;border-radius:9px;display:block;text-align:center;cursor:pointer}.file-label input{display:none}.header-profile{width:160px}.header-profile label{color:#d4e9f0}.header-profile select{padding:8px}.objective-input{max-width:210px}.footer{color:#667f8f;font-size:.78rem;text-align:center;margin:20px 0}.row-inline{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.status{min-height:19px} @media(max-width:550px){main{padding:10px}.card{padding:15px}.tab{font-size:.79rem;padding:11px 2px}.weight-row button{flex-basis:46px}.header-profile{width:145px}td,th{padding:8px 5px}}
+
+.weight-band{margin-top:18px}.band-status{font-size:1rem;font-weight:750;padding:11px 13px;border-radius:10px;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px}
+.band-track{position:relative;height:19px;border-radius:8px;overflow:visible;display:flex}.band-segment{height:100%}.band-segment:first-child{border-radius:7px 0 0 7px}.band-segment:last-child{border-radius:0 7px 7px 0}
+.band-pointer{position:absolute;top:-9px;transform:translateX(-50%);width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid #18384a;z-index:1}
+.band-ticks{position:relative;height:29px;margin-top:5px}.band-tick{position:absolute;transform:translateX(-50%);font-size:.72rem;white-space:nowrap;color:#274457;font-weight:700}
+.band-names{display:flex;justify-content:space-between;font-size:.72rem;color:#617987;margin-top:2px}
+.chart-scroll{width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;border-radius:8px}.chart-scroll svg{display:block;max-width:none;height:340px;min-height:340px}
+.chart-hint{margin:8px 0}.grid#customBands.hidden{display:none!important}
+@media(max-width:550px){.band-tick{font-size:.66rem}.band-status{font-size:.92rem}.chart-scroll svg{height:330px;min-height:330px}}
+.tabs{overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}.tabs .tab{flex:0 0 auto;white-space:nowrap}
+/* Equilibra 0.09: two aligned header rows and a fixed 3+2 navigation */
+header .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:16px;flex-wrap:nowrap}
+.brand,.header-profile{min-width:0;width:100%;display:flex;flex-direction:column;gap:8px}
+.brand h1,.header-profile label{font-size:1.28rem;line-height:1.35;font-weight:700;color:white;margin:0;letter-spacing:0}
+.brand .version,.header-profile select{font-size:1rem;line-height:1.35;font-weight:500}
+.brand .version{color:#d4e9f0;padding:8px 0}
+.header-profile select{min-height:40px;padding:8px 10px}
+.tabs{grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;gap:6px}
+.tabs .tab{min-width:0;white-space:normal;flex:auto;font-size:1rem;padding:12px 3px}
+.tabs .tab:nth-child(-n+3){grid-column:span 2}
+.tabs .tab:nth-child(n+4){grid-column:span 3}
+input:disabled{background:#f0f3f5;color:#506674;border-color:#d4dfe5;opacity:1;-webkit-text-fill-color:#506674;cursor:not-allowed}
+@media(max-width:550px){header{padding:15px 12px}.brand h1,.header-profile label{font-size:1.1rem}.brand .version,.header-profile select{font-size:.96rem}.tabs .tab{font-size:.96rem;padding:12px 1px}}
+
+/* Ajustes da versão 0.07 */
+header .inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px}
+.brand,.header-profile{gap:7px;justify-content:center}
+.brand h1{font-size:clamp(1.45rem,5.8vw,2.05rem);line-height:1.15;white-space:nowrap}
+.brand .version,.header-profile label{font-size:.92rem;font-weight:500;line-height:1.25;color:#d4e9f0;padding:0;margin:0}
+.header-profile select{min-height:0;height:38px;padding:5px 28px 5px 9px;font-size:1rem;line-height:1.15}
+.tab{border:1.5px solid #11536d!important;border-radius:9px}
+.tab.active{border-color:#11536d!important}
+.tabs{column-gap:8px;row-gap:8px}
+#customBands{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#customBands label{font-size:.85rem}
+.band-names{gap:2px}.band-names span{font-size:.7rem}
+@media(max-width:550px){header{padding:14px 12px}.brand h1{font-size:clamp(1.4rem,6vw,1.8rem)}.header-profile select{height:36px;font-size:.95rem}.brand .version,.header-profile label{font-size:.87rem}.tabs .tab{font-size:.91rem}}
+
+/* Revisão visual da versão 0.07 */
+.brand h1{font-size:clamp(2.05rem,7.5vw,3.15rem);line-height:1.08}
+.brand,.header-profile{justify-content:space-between;gap:8px}
+.header-profile select{height:38px}
+.brand .version,.header-profile label{font-size:.9rem;line-height:1.25}
+.band-names{position:relative;height:25px;margin-top:7px;display:block}
+.band-names span{white-space:nowrap}
+.tabs{position:sticky!important;top:0!important;z-index:100!important;align-self:start;transform:translateZ(0)}
+@media(max-width:550px){.brand h1{font-size:clamp(1.85rem,7.8vw,2.4rem)}.band-names span{font-size:.62rem}.band-tick{font-size:.62rem}}
+
+/* Equilibra 0.09: ajustes finos sem alterar o gráfico */
+.brand h1{font-size:clamp(2.15rem,8vw,3.3rem)}
+.header-profile select{height:38px;padding:4px 24px 4px 5px;font-size:1.09rem}
+.band-names{height:30px;margin-top:7px}
+.band-names span{font-size:.79rem;font-weight:650}
+.band-legend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:100%;flex-wrap:nowrap}
+.band-legend span{display:flex;align-items:center;justify-content:center;text-align:center;min-width:0;padding:7px 1px;font-size:.78rem;font-weight:600}
+@media(max-width:550px){.brand h1{font-size:clamp(1.98rem,8.2vw,2.6rem)}.header-profile select{height:36px;padding:3px 23px 3px 5px;font-size:1.04rem}.band-names span{font-size:.74rem}.band-legend span{font-size:.73rem;padding:7px 0}}
+/* Ajustes finos da versão 0.09 */
+.header-profile select{font-size:1.2rem!important;padding-top:2px!important;padding-bottom:2px!important;padding-left:3px!important}
+.credits{margin:15px 0 12px;line-height:1.4}.credits div{margin:0;padding:0}
+@media(max-width:550px){.header-profile select{font-size:1.17rem!important;padding-left:3px!important}}
+.credits-lines{margin:12px 0 18px;line-height:1.35}.credits-lines div{margin:0;padding:0}/* Versão 0.13: cabeçalho com rótulos acima e menu único */
+.brand,.header-profile{justify-content:flex-start;gap:8px}
+.brand .version{order:-1;align-self:flex-start;color:#d4e9f0;font-size:.9rem;line-height:1.25;padding:0}
+.header-profile label{order:-1;color:#d4e9f0;font-size:.9rem;line-height:1.25;padding:0}
+.brand h1{margin:0}
+.header-profile select{margin:0}
+.version-link{display:inline-flex;align-items:center;gap:5px;color:#d4e9f0;text-decoration:underline;text-underline-offset:3px;background:none;border:0;border-radius:4px;padding:0;font-size:inherit;font-weight:inherit;cursor:pointer}
+.version-link:focus-visible{outline:2px solid white;outline-offset:3px}
+.version-info{display:inline-grid;place-items:center;width:15px;height:15px;border:1px solid currentColor;border-radius:50%;font-size:10px;font-weight:750;text-decoration:none}
+.tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.tabs .tab{grid-column:auto!important}
+.history-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.history-heading h2{margin-bottom:14px}
+.history-count{color:#667f8f;font-size:.83rem;font-weight:600;white-space:nowrap}
+.weight-variations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 4px}
+.weight-variations .stat{font-size:1.18rem}
+@media(max-width:550px){.brand .version,.header-profile label{font-size:.87rem}.weight-variations{gap:8px}}
+
+/* Equilibra 0.13: compactação vertical da tela Peso */
+#panel-peso>.card:first-child .actions{margin-top:8px;gap:8px}
+#panel-peso #saveWeight,#panel-peso #clearWeight{padding:7px 8px;font-size:.86rem;line-height:1.2;min-height:33px}
+#panel-peso #weightMsg{margin:5px 0 0;min-height:0;line-height:1.25;font-size:.78rem}
+#panel-peso .band-status{padding:6px 10px;margin:6px 0 8px;min-height:0;line-height:1.25}
+#panel-peso .weight-band{margin-top:10px}
+#panel-peso>.card:first-child{padding-bottom:12px}
+#panel-peso>.card:nth-child(2){padding-top:14px}
+@media(max-width:550px){#panel-peso #weightMsg{font-size:.75rem}#panel-peso .band-status{padding:5px 8px;margin:5px 0 7px}}
+
+/* Equilibra 0.13 — ajustes finais de escala, indicadores e campos */
+#panel-peso .summary .stat,#panel-peso .weight-variations .stat{font-size:1.30rem}
+#panel-peso #weightDate,#panel-peso #weight{height:44px;min-height:44px;padding-top:5px;padding-bottom:5px}
+#panel-peso .weight-row button{height:44px;min-height:44px;padding:0 8px}
+#panel-peso #saveWeight,#panel-peso #clearWeight{height:30px;min-height:30px;padding:2px 8px;line-height:1.1}
+#panel-peso .band-status{margin-bottom:10px}
+#panel-peso .band-track{margin-top:2px}
+#panel-peso .band-ticks{height:23px;margin-top:4px}
+#panel-peso .band-names{margin-top:6px}
+#panel-peso .band-unit{position:absolute;right:0;top:15px;font-size:.65rem;color:#617987;font-weight:600}
+#panel-peso .band-tick{font-size:.68rem}
+@media(max-width:550px){#panel-peso .band-tick{font-size:.62rem}#panel-peso .band-status{margin-bottom:9px}}
+
+/* 1.01 — cabeçalho em três colunas */
+header .inner{display:grid;grid-template-columns:58px minmax(0,1fr) minmax(108px,145px);align-items:center;gap:10px}
+.header-logo{width:58px;height:58px;align-self:center}
+.header-logo img{display:block;width:100%;height:100%;border-radius:13px;object-fit:cover}
+header .brand{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px}
+header .brand .version{order:0;align-self:flex-start}
+header .brand h1{order:1;font-size:clamp(1.25rem,5.7vw,2.5rem);white-space:nowrap;line-height:1.1}
+header .header-profile{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+header .header-profile label{order:0}
+header .header-profile select{order:1;width:100%;height:38px;font-size:1rem!important;padding:3px 22px 3px 5px!important}
+@media(max-width:390px){header{padding:12px 9px}header .inner{grid-template-columns:48px minmax(0,1fr) minmax(99px,115px);gap:7px}.header-logo{width:48px;height:48px}header .brand h1{font-size:clamp(1.2rem,5.5vw,1.55rem)}header .header-profile select{font-size:.91rem!important}}
+</style></head><body>
+<header><div class="inner"><div class="header-logo"><img src="icon-192.png" width="58" height="58" alt="Ícone do Equilibra"></div><div class="brand"><span class="version"><button type="button" class="version-link" id="openNews" aria-label="Abrir novidades da Versão 1.01">Versão 1.01 <span class="version-info" aria-hidden="true">i</span></button></span><h1>Equilibra</h1></div><div class="header-profile"><label for="user">Perfil</label><select id="user" aria-label="Selecionar perfil"><option>Daniel</option><option>Fernanda</option></select></div></div></header>
+<main><nav class="tabs" aria-label="Navegação"><button class="tab active" data-tab="peso">Peso</button><button class="tab" data-tab="exercicios">Exercícios</button><button class="tab" data-tab="ajustes">Ajustes</button></nav>
+<section class="panel active" id="panel-peso"><div class="card"><h2>Registrar peso</h2><div class="grid"><div><label for="weightDate">Data</label><input id="weightDate" type="date"></div><div><label for="weight">Peso (kg)</label><div class="weight-row"><button id="minus" aria-label="Diminuir 0,1 kg">−</button><input id="weight" type="number" inputmode="decimal" min="1" max="500" step="0.1" placeholder="00,0"><button id="plus" aria-label="Aumentar 0,1 kg">+</button></div></div></div><div class="actions"><button id="saveWeight" class="primary">Salvar peso</button><button id="clearWeight">Limpar campo</button></div><p id="weightMsg" class="muted status" aria-live="polite"></p></div>
+<div class="card"><h2>Resumo</h2><div class="summary"><div><div class="muted">Último peso</div><div class="stat" id="latestWeight">—</div></div><div><div class="muted">Gordura estimada</div><div class="stat" id="fatPct">—</div></div></div>
+<div id="weightBand" class="weight-band hidden" aria-label="Faixas de peso calculadas"></div>
+<p class="muted" id="goalInfo"></p><p id="goalProgress" class="muted"></p></div>
+<div class="card"><h2>Evolução do peso</h2><p class="muted">Faixas de gordura estimada ao fundo do gráfico, conforme massa magra e limites definidos em Ajustes.</p><div class="chart-scroll" id="chartScroll" tabindex="0" aria-label="Gráfico com rolagem horizontal"><svg id="chart" viewBox="0 0 720 340" role="img" aria-label="Gráfico de evolução do peso e faixas de gordura corporal"></svg></div><p class="muted chart-hint">Deslize o gráfico para outras datas.</p><p id="chartEmpty" class="muted hidden">Sem pesagens para exibir.</p><div class="weight-variations"><div><div class="muted">Variação diária</div><div class="stat" id="dailyDelta">—</div></div><div><div class="muted">Variação semanal</div><div class="stat" id="weeklyDelta">—</div></div></div><div class="band-legend"><span style="background:#dceafe">Ótimo</span><span style="background:#ddf2e3">Bom</span><span style="background:#fff2c9">Médio</span><span style="background:#ffe0df">Ruim</span><span style="background:#e9ddf5">Péssimo</span></div></div><div class="card"><div class="history-heading"><h2>Últimas pesagens</h2><span class="history-count" id="weightCount">0 pesagens</span></div><div class="table-wrap" id="weightsWrap"><table><thead><tr><th>Data</th><th>Peso</th><th>Ações</th></tr></thead><tbody id="weightsTable"></tbody></table></div><button id="toggleWeights" class="linkbtn">Ver histórico completo</button></div></section>
+<section class="panel" id="panel-exercicios"><div class="card"><h2>Registrar exercício</h2><div class="grid"><div><label for="exerciseDate">Data</label><input id="exerciseDate" type="date"></div><div><label for="activity">Atividade</label><select id="activity"><option>Musculação</option><option>Squash</option><option>Corrida</option><option>Natação</option><option>Futebol</option><option>Tênis</option><option>Beach tênis</option><option>Caminhada</option><option>Outro</option></select></div><div id="seriesWrap"><label for="series">Série</label><select id="series"><option value="">Não especificada</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option></select></div><div><label for="minutes">Duração (min, opcional)</label><input id="minutes" type="number" min="1" step="1"></div><div id="kmWrap"><label for="km">Distância (km, opcional)</label><input id="km" type="number" min="0" step="0.1"></div><div><label for="notes">Observações (opcional)</label><input id="notes" type="text" maxlength="180"></div></div><div class="actions"><button id="saveExercise" class="primary">Salvar exercício</button><button id="cancelEdit" class="hidden">Cancelar edição</button></div><p id="exerciseMsg" class="muted status" aria-live="polite"></p></div>
+<div class="card"><div class="history-heading"><h2>Últimos exercícios</h2><span class="history-count" id="exerciseCount">0 exercícios</span></div><div class="table-wrap" id="exercisesWrap"><table><thead><tr><th>Data</th><th>Atividade</th><th>Min</th><th>Km</th><th>Observações</th><th>Ações</th></tr></thead><tbody id="exercisesTable"></tbody></table></div><button id="toggleExercises" class="linkbtn">Ver histórico completo</button></div></section>
+
+<section class="panel" id="panel-ajustes"><div class="card"><h2>Objetivos e composição corporal</h2><p class="muted">A massa magra é uma referência estimada, não uma medição atual. A classificação abaixo é personalizada e pode ser ajustada.</p><div class="grid"><div><label for="lean">Massa magra de referência (kg)</label><input id="lean" type="number" min="1" max="200" step="0.1"></div><div><label for="bandMode">Faixas de gordura</label><select id="bandMode"><option value="default">Padrão do aplicativo</option><option value="custom">Personalizadas</option></select></div></div>
+<p class="muted">Os limites padrão são 12%, 15%, 20% e 25%. São referências configuráveis de acompanhamento pessoal, não critérios clínicos universais.</p>
+<div class="grid" id="customBands"><div><label for="optimal">Ótimo - Limite (%)</label><input id="optimal" type="number" min="1" max="60" step="0.1"></div><div><label for="good">Bom - Limite (%)</label><input id="good" type="number" min="1" max="60" step="0.1"></div><div><label for="medium">Médio - Limite (%)</label><input id="medium" type="number" min="1" max="60" step="0.1"></div><div><label for="poor">Ruim - Limite (%)</label><input id="poor" type="number" min="1" max="60" step="0.1"></div></div><h3>Meta pessoal</h3><div class="grid"><div><label for="targetMode">Definir meta por</label><select id="targetMode"><option value="fat">Percentual de gordura (%)</option><option value="weight">Peso absoluto (kg)</option></select></div><div><label for="targetValue">Valor da meta</label><input id="targetValue" type="number" min="1" step="0.1" inputmode="decimal"></div></div><p id="targetPreview" class="note"></p>
+<div class="actions"><button id="saveGoals" class="primary">Salvar objetivos</button></div><p id="goalsMsg" class="muted status" aria-live="polite"></p><div id="goalsTable"></div></div>
+<div class="card"><h2>Backup e transferência</h2><p class="muted">O backup JSON inclui os dois perfis, pesagens, exercícios e objetivos. Os arquivos recebem data e horário no início do nome.</p><div class="actions" style="flex-wrap:wrap"><button id="export">Exportar JSON</button><button id="exportCsv">Exportar CSV</button></div><label class="file-label" for="import" style="margin-top:12px">Importar backup JSON<input id="import" type="file" accept=".json,application/json"></label><p class="note">A importação substitui os dados locais após confirmação. Exporte um backup antes de importar.</p></div>
+<div class="card"><h2>Armazenamento</h2><p class="muted">Os dados ficam armazenados localmente neste aparelho, mesmo com o aplicativo instalado, e não sincronizam entre dispositivos. O seletor de perfil não é um login. Faça backups JSON periódicos, especialmente antes de trocar de aparelho, limpar os dados do navegador ou reinstalar o aplicativo.</p><p class="muted">A versão pública começa sem registros pessoais. Para recuperar seus dados anteriores, importe seu backup JSON em Ajustes. Faça novos backups regularmente.</p></div></section>
+<section class="panel" id="panel-versoes"><div class="card"><h2>Novidades da versão atual — 1.01</h2><p>Primeira versão instalável (PWA), com ícone próprio, favicon, funcionamento offline após a primeira visita e cabeçalho em três colunas. Dados pessoais removidos da distribuição pública; importação do backup JSON preservada. Visual e funcionalidades da 0.13 mantidos.</p></div><div class="card"><h2>Histórico das versões anteriores</h2><p><strong>0.13:</strong> revisão do cabeçalho e dos espaçamentos; indicadores padronizados, controles de peso ajustados e página de novidades simplificada.</p><p><strong>0.12:</strong> ajustes finos no gráfico de faixas de peso: separação do marcador, números da escala sem “kg” repetido e alinhamento dos nomes das faixas; variação semanal com rótulo simplificado.</p><p><strong>0.11:</strong> variação semanal baseada nas médias de dois períodos consecutivos de sete dias; registro de peso e status compactados; escala colorida iniciando em 5% ou cinco pontos abaixo do limite Ótimo, com expansão automática do limite superior.</p><p><strong>0.10:</strong> evolução do peso incorporada à aba Peso, com variações diária e semanal; totais nos históricos; menu reduzido a Peso, Exercícios e Ajustes; Novidades acessível pelo cabeçalho.</p><p><strong>0.09:</strong> refinamento da barra colorida e do cabeçalho; expansão automática da faixa Péssimo; perfil e créditos ajustados.</p><p><strong>0.08 e 0.07:</strong> aperfeiçoamentos na apresentação das faixas de gordura, dos limites configuráveis e da navegação em dispositivos móveis.</p><p><strong>0.06:</strong> evolução da identidade visual do Equilibra e organização dos controles de peso e objetivos.</p></div><div class="card"><h2>Sobre esta versão</h2><div class="credits-lines"><div><strong>Desenvolvedor:</strong> Daniel Kühner Coelho</div><div><strong>Aplicativo:</strong> Equilibra</div><div><strong>Versão:</strong> 1.01</div></div><p class="muted">Aplicativo web instalável (PWA), com funcionamento offline após a primeira visita e armazenamento local no dispositivo.</p></div></section>
+<p class="footer">Equilibra 1.01 · Dados locais</p></main>
+<script id="initial-data" type="application/json">{"Daniel":{"weights":[],"exercises":[]},"Fernanda":{"weights":[],"exercises":[]}}</script>
+<script>(()=>{'use strict';const $=id=>document.getElementById(id), KEY='app_saude_v04_2026',OLDKEY='app_saude_v03_2026',GOALSKEY='app_saude_goals_v04_2026';const seeded=JSON.parse($('initial-data').textContent);const blank=()=>({Daniel:{weights:[],exercises:[]},Fernanda:{weights:[],exercises:[]}});const clone=x=>JSON.parse(JSON.stringify(x));function valid(d){return d&&['Daniel','Fernanda'].every(u=>d[u]&&Array.isArray(d[u].weights)&&Array.isArray(d[u].exercises))}function read(){for(let key of [KEY,OLDKEY]){try{let d=JSON.parse(localStorage.getItem(key));if(valid(d))return clone(d)}catch(e){}}return clone(seeded)}let db=read(),user='Daniel',expanded={weights:false,exercises:false},editingId=null;const defaults={Daniel:{lean:62,optimal:12,good:15,medium:20,poor:25,bandMode:'default',targetMode:'fat',targetValue:15},Fernanda:{lean:null,optimal:12,good:15,medium:20,poor:25,bandMode:'default',targetMode:'fat',targetValue:null}};
+function effective(g){return g.bandMode==='custom'?{...g,poor:Number.isFinite(Number(g.poor))&&g.poor!=null?Number(g.poor):25}:{...g,optimal:12,good:15,medium:20,poor:25}};function readGoals(){try{let g=JSON.parse(localStorage.getItem(GOALSKEY));if(g&&g.Daniel&&g.Fernanda)return g}catch(e){}return clone(defaults)}let goals=readGoals();const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};const fmt=n=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});const df=s=>{let [y,m,d]=s.split('-');return `${d}/${m}/${y}`};const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const weights=()=>db[user].weights,exercises=()=>db[user].exercises;function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));localStorage.setItem(GOALSKEY,JSON.stringify(goals));return true}catch(e){alert('Falha ao gravar dados locais. Exporte um backup e confira o espaço disponível.');return false}}function sortedWeights(){return [...weights()].sort((a,b)=>b.date.localeCompare(a.date))}function sortedExercises(){return [...exercises()].sort((a,b)=>b.date.localeCompare(a.date))}function lastWeightFor(date){return sortedWeights().find(w=>w.date<=date)}
+function weightOnDate(){let date=$('weightDate').value,w=weights().find(w=>w.date===date),prev=lastWeightFor(date);$('weight').value=w?Number(w.value).toFixed(1):prev?Number(prev.value).toFixed(1):'';$('weightMsg').textContent=w?'Peso já registrado. Salvar atualizará.':prev?'Sugestão baseada na pesagem de '+df(prev.date)+'. Ainda não foi salva para esta data.':'Informe o peso para registrar esta data.'}
+function cls(f,g){if(!Number.isFinite(f))return ['—','#e8eff3'];if(f<g.optimal)return ['Ótimo','#dceafe'];if(f<g.good)return ['Bom','#ddf2e3'];if(f<=g.medium)return ['Médio','#fff2c9'];if(f<=g.poor)return ['Ruim','#ffe0df'];return ['Péssimo','#e9ddf5']}
+function refresh(){let w=sortedWeights(),e=sortedExercises(),g=goals[user],latest=w[0];$('latestWeight').textContent=latest?fmt(latest.value)+' kg':'—';$('weightCount').textContent=w.length+' '+(w.length===1?'pesagem':'pesagens');$('exerciseCount').textContent=e.length+' '+(e.length===1?'exercício':'exercícios');let fat=latest&&g.lean>0?(1-g.lean/latest.value)*100:NaN;let [label,color]=cls(fat,effective(g));$('fatPct').textContent=Number.isFinite(fat)?fmt(fat)+'%':'—';renderWeightBand(latest,g,fat,label,color);let eg=effective(g),target=g.lean>0?g.lean/(1-eg.good/100):null;$('goalInfo').textContent=Number.isFinite(fat)?'Estimativa com massa magra de '+fmt(g.lean)+' kg. Referência para entrar na faixa Bom: peso abaixo de '+fmt(target)+' kg.':'Defina a massa magra em Ajustes para calcular a estimativa de gordura.';renderGoalProgress(latest,g);// Variação diária: último registro versus pesagem imediatamente anterior.
+// Variação semanal: diferença entre a média móvel dos últimos 7 dias
+// e a média dos 7 dias anteriores. Dias sem pesagem não são preenchidos.
+ const signedKg=d=>(d>0?'+':'')+fmt(d)+' kg';
+ $('dailyDelta').textContent=w.length>1?signedKg(Number(w[0].value)-Number(w[1].value)):'—';
+ if(latest){
+   const anchor=new Date(latest.date+'T12:00:00');
+   const inWindow=(daysBackStart,daysBackEnd)=>{
+     let from=new Date(anchor),to=new Date(anchor);
+     from.setDate(from.getDate()-daysBackEnd);
+     to.setDate(to.getDate()-daysBackStart);
+     const vals=w.filter(x=>{const d=new Date(x.date+'T12:00:00');return d>=from&&d<=to}).map(x=>Number(x.value));
+     return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;
+   };
+   const currentAvg=inWindow(0,6),previousAvg=inWindow(7,13);
+   $('weeklyDelta').textContent=currentAvg!==null&&previousAvg!==null?signedKg(currentAvg-previousAvg):'—';
+ }else $('weeklyDelta').textContent='—';
+$('weightsTable').innerHTML=(expanded.weights?w:w.slice(0,5)).map(x=>`<tr><td>${df(x.date)}</td><td>${fmt(x.value)} kg</td><td><button class="small" data-edit-weight="${esc(x.date)}">Editar</button> <button class="small danger" data-del-weight="${esc(x.date)}">Excluir</button></td></tr>`).join('')||'<tr><td colspan="3">Nenhuma pesagem</td></tr>';$('toggleWeights').classList.toggle('hidden',w.length<=5);$('toggleWeights').textContent=expanded.weights?'Mostrar só os cinco últimos':'Ver histórico completo';$('weightsWrap').classList.toggle('full',expanded.weights);
+$('exercisesTable').innerHTML=(expanded.exercises?e:e.slice(0,5)).map(x=>`<tr><td>${df(x.date)}</td><td>${esc(x.activity)}${x.series?' — '+esc(x.series):''}</td><td>${x.minutes??'—'}</td><td>${x.km==null?'—':fmt(x.km)}</td><td>${esc(x.notes)}</td><td><button class="small" data-edit-exercise="${esc(x.id)}">Editar</button> <button class="small danger" data-del-exercise="${esc(x.id)}">Excluir</button></td></tr>`).join('')||'<tr><td colspan="6">Nenhum exercício</td></tr>';$('toggleExercises').classList.toggle('hidden',e.length<=5);$('toggleExercises').textContent=expanded.exercises?'Mostrar só os cinco últimos':'Ver histórico completo';$('exercisesWrap').classList.toggle('full',expanded.exercises);drawChart();}
+function drawChart(){
+ let w=sortedWeights().reverse(),svg=$('chart'),scroll=$('chartScroll');
+ svg.replaceChildren();$('chartEmpty').classList.toggle('hidden',!!w.length);if(!w.length)return;
+ let g=effective(goals[user]),vals=w.map(x=>Number(x.value)),bands=g.lean>0?[g.lean/(1-g.optimal/100),g.lean/(1-g.good/100),g.lean/(1-g.medium/100),g.lean/(1-g.poor/100)]:[];
+ let min=Math.min(...vals,...bands.filter(x=>x>0))-1.2,max=Math.max(...vals,...bands.filter(x=>x>0))+1.2;if(max-min<3){min-=1;max+=1}
+ const W=Math.max(720,100+w.length*60),left=62,right=W-34,top=25,bottom=285;
+ svg.setAttribute('viewBox',`0 0 ${W} 340`);svg.style.width=W+'px';
+ let X=i=>left+(w.length===1?(right-left)/2:i*(right-left)/(w.length-1)),Y=v=>bottom-(v-min)/(max-min)*(bottom-top);
+ let ns='http://www.w3.org/2000/svg';function el(tag,attrs,txt){let n=document.createElementNS(ns,tag);for(let [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(txt!=null)n.textContent=txt;svg.append(n)}
+ if(bands.length){let limits=[min,...bands,max],colors=['#dceafe','#ddf2e3','#fff2c9','#ffe0df','#e9ddf5'];for(let i=0;i<5;i++){let y1=Y(limits[i+1]),y2=Y(limits[i]);el('rect',{x:left-5,y:y1,width:right-left+10,height:y2-y1,fill:colors[i],opacity:.65})}}
+ for(let i=0;i<5;i++){let v=min+(max-min)*i/4,y=Y(v);el('line',{x1:left-5,y1:y,x2:right+5,y2:y,stroke:'#d4e0e6','stroke-width':1});el('text',{x:left-10,y:y+4,'text-anchor':'end'},fmt(v))}
+ let coords=w.map((v,i)=>({x:X(i),y:Y(v.value)}));el('polyline',{points:coords.map(p=>p.x+','+p.y).join(' '),fill:'none',stroke:'#11536d','stroke-width':3});
+ coords.forEach((p,i)=>{el('circle',{cx:p.x,cy:p.y,r:4,fill:'#11536d'});el('text',{x:p.x,y:p.y-12,'text-anchor':'middle'},fmt(w[i].value));el('text',{x:p.x,y:309,'text-anchor':'middle'},w[i].date.slice(5).split('-').reverse().join('/'))});
+ scroll.scrollLeft=scroll.scrollWidth-scroll.clientWidth;
+}
+function renderWeightBand(latest,g,fat,label,color){
+ let box=$('weightBand');if(!latest||!(g.lean>0)){box.classList.add('hidden');return}box.classList.remove('hidden');
+ let eg=effective(g),cuts=[eg.optimal,eg.good,eg.medium,eg.poor].map(p=>g.lean/(1-p/100));
+ // Escala inferior: 5% fixos, ou limite Ótimo - 5 p.p. quando inferior a 10%.
+ let lowFat=Math.max(0,Math.min(5,eg.optimal-5));
+ let lo=g.lean/(1-lowFat/100);
+ // Escala superior: pelo menos 30%, e pelo menos 5 p.p. além do limite Ruim.
+ // Se o marcador ultrapassar o teto, expandir em degraus de 5 p.p.
+ let baseHigh=Math.max(30,eg.poor+5);
+ let visualFat=Math.min(95,baseHigh+5*Math.max(0,Math.ceil((fat-baseHigh)/5)));
+ let hi=g.lean/(1-visualFat/100),redWidth=cuts[3]-cuts[2];
+ let widths=[cuts[0]-lo,cuts[1]-cuts[0],cuts[2]-cuts[1],redWidth,hi-cuts[3]];
+ let total=widths.reduce((a,b)=>a+b,0),cumulative=[0];for(let w of widths)cumulative.push(cumulative.at(-1)+w);
+ let posBoundary=i=>100*cumulative[i]/total;
+ let colors=['#4389DB','#35A875','#F1C14F','#E36D67','#9063B8'];
+ let pieces=colors.map((c,i)=>'<div class="band-segment" style="background:'+c+';width:'+(100*widths[i]/total)+'%"></div>').join('');
+ let ticks=cuts.map((c,i)=>'<span class="band-tick" style="left:'+posBoundary(i+1).toFixed(3)+'%">'+fmt(c)+'</span>').join('');
+ let marker=100*(latest.value-lo)/(hi-lo);
+ marker=Math.max(0,Math.min(100,marker));
+ box.innerHTML='<div class="band-status" style="background:'+color+'"><span>'+label+'</span><span>'+fmt(fat)+'% de gordura estimada</span></div><div class="band-track">'+pieces+'<span class="band-pointer" style="left:'+marker+'%"></span></div><div class="band-ticks">'+ticks+'<span class="band-unit">(kg)</span></div><div class="band-names">'+['Ótimo','Bom','Médio','Ruim','Péssimo'].map((name,i)=>'<span style="position:absolute;left:'+((posBoundary(i)+posBoundary(i+1))/2).toFixed(3)+'%;transform:translateX(-50%)">'+name+'</span>').join('')+'</div>';
+}
+function renderGoalProgress(latest,g){
+ let el=$('goalProgress');if(!latest||!(g.lean>0)||!(Number(g.targetValue)>0)){el.textContent='Configure uma meta em Ajustes para acompanhar seu progresso.';return}
+ let weight=g.targetMode==='weight'?Number(g.targetValue):g.lean/(1-Number(g.targetValue)/100);
+ if(!(weight>0)||!Number.isFinite(weight)){el.textContent='Confira a meta configurada em Ajustes.';return}
+ let diff=latest.value-weight,goalFat=100*(1-g.lean/weight);
+ el.textContent='Meta: '+fmt(weight)+' kg ('+fmt(goalFat)+'% de gordura estimada). '+(Math.abs(diff)<.05?'Meta de peso atingida.':diff>0?'Diferença até a meta: '+fmt(diff)+' kg.':'Peso atual '+fmt(-diff)+' kg abaixo da meta.')+' Cálculo com massa magra constante.';
+}
+function fillGoals(){
+ let g=goals[user],eg=effective(g);
+ $('lean').value=g.lean??'';$('bandMode').value=g.bandMode||'custom';
+ for(let id of ['optimal','good','medium','poor'])$(id).value=eg[id];
+ $('targetMode').value=g.targetMode||'fat';$('targetValue').value=g.targetValue??'';
+ updateBandMode();updateTargetPreview();goalTable()
+}
+function updateBandMode(){
+ let custom=$('bandMode').value==='custom';$('customBands').classList.remove('hidden');
+ for(let id of ['optimal','good','medium','poor']){$(id).disabled=!custom;if(!custom)$(id).value={optimal:12,good:15,medium:20,poor:25}[id]}
+}
+function updateTargetPreview(){
+ let lean=Number($('lean').value),v=Number($('targetValue').value),mode=$('targetMode').value;
+ if(!(lean>0)||$('targetValue').value===''||!(v>0)||(mode==='fat'&&v>=70)){ $('targetPreview').textContent='Informe massa magra e uma meta válida para visualizar a equivalência.';return}
+ let weight=mode==='fat'?lean/(1-v/100):v;
+ if(weight<lean){$('targetPreview').textContent='O peso-alvo não pode ser inferior à massa magra de referência.';return}
+ $('targetPreview').textContent='Equivalência estimada: '+fmt(weight)+' kg e '+fmt(100*(1-lean/weight))+'% de gordura corporal, considerando massa magra constante.'
+}
+function goalTable(){
+ let g=effective(goals[user]);if(!(g.lean>0)){$('goalsTable').innerHTML='<p class="muted">Informe a massa magra para visualizar os limites de peso.</p>';return}
+ let a=[['Ótimo','Abaixo de '+fmt(g.lean/(1-g.optimal/100))+' kg'],['Bom',fmt(g.lean/(1-g.optimal/100))+' a '+fmt(g.lean/(1-g.good/100))+' kg'],['Médio',fmt(g.lean/(1-g.good/100))+' a '+fmt(g.lean/(1-g.medium/100))+' kg'],['Ruim',fmt(g.lean/(1-g.medium/100))+' a '+fmt(g.lean/(1-g.poor/100))+' kg'],['Péssimo','Acima de '+fmt(g.lean/(1-g.poor/100))+' kg']];
+ $('goalsTable').innerHTML='<h3>Faixas estimadas de peso</h3><table>'+a.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join('')+'</table>'
+}
+$('bandMode').onchange=()=>{updateBandMode();updateTargetPreview()};
+$('targetMode').onchange=updateTargetPreview;$('targetValue').oninput=updateTargetPreview;$('lean').oninput=updateTargetPreview;
+function switchTab(id){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+id));window.scrollTo(0,0)}document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('openNews').onclick=()=>switchTab('versoes');$('user').onchange=()=>{user=$('user').value;expanded={weights:false,exercises:false};editingId=null;cancelEdit();weightOnDate();fillGoals();refresh()};$('weightDate').onchange=weightOnDate;function step(d){let v=$('weight').value===''?null:Number($('weight').value);if(v===null){let last=lastWeightFor($('weightDate').value);v=last?Number(last.value):70}$('weight').value=Math.max(.1,Math.round((v+d)*10)/10).toFixed(1)}$('minus').onclick=()=>step(-.1);$('plus').onclick=()=>step(.1);$('clearWeight').onclick=()=>{$('weight').value='';$('weightMsg').textContent='Campo limpo. Nenhum registro foi excluído.'};$('saveWeight').onclick=()=>{let date=$('weightDate').value,v=Number(String($('weight').value).replace(',','.'));if(!date||$('weight').value===''||!Number.isFinite(v)||v<=0||v>500){$('weightMsg').textContent='Informe data e peso válido.';return}v=Math.round(v*10)/10;let found=weights().find(x=>x.date===date);if(found)found.value=v;else weights().push({date,value:v});if(persist()){$('weightMsg').textContent='Peso salvo para '+df(date)+'.';refresh()}};$('toggleWeights').onclick=()=>{expanded.weights=!expanded.weights;refresh()};$('toggleExercises').onclick=()=>{expanded.exercises=!expanded.exercises;refresh()};$('weightsTable').onclick=ev=>{let b=ev.target.closest('button');if(!b)return;let date=b.dataset.editWeight||b.dataset.delWeight;if(b.dataset.editWeight){$('weightDate').value=date;weightOnDate();window.scrollTo(0,0)}else if(b.dataset.delWeight&&confirm('Excluir a pesagem de '+df(date)+'?')){db[user].weights=weights().filter(x=>x.date!==date);if(persist()){weightOnDate();refresh()}}};
+$('activity').onchange=()=>{let a=$('activity').value;$('seriesWrap').classList.toggle('hidden',a!=='Musculação');$('kmWrap').classList.toggle('hidden',!['Corrida','Natação','Caminhada'].includes(a))};function cancelEdit(){editingId=null;$('saveExercise').textContent='Salvar exercício';$('cancelEdit').classList.add('hidden');$('exerciseMsg').textContent=''}$('cancelEdit').onclick=cancelEdit;$('saveExercise').onclick=()=>{let date=$('exerciseDate').value,mins=$('minutes').value,km=$('km').value;if(!date||(mins!==''&&(!Number.isInteger(Number(mins))||Number(mins)<=0))||(km!==''&&(!Number.isFinite(Number(km))||Number(km)<0))){$('exerciseMsg').textContent='Confira data, duração e distância.';return}let rec={id:editingId||'e'+Date.now()+Math.random().toString(36).slice(2),date,activity:$('activity').value,series:$('activity').value==='Musculação'?$('series').value:'',minutes:mins===''?null:Number(mins),km:!['Corrida','Natação','Caminhada'].includes($('activity').value)?(editingId?(exercises().find(x=>x.id===editingId)?.km??null):null):km===''?null:Number(km),notes:$('notes').value.trim()};let dup=exercises().find(x=>x.id!==editingId&&x.date===rec.date&&x.activity===rec.activity&&x.series===rec.series);if(dup&&!confirm('Já existe um exercício desta atividade/série nesta data. Salvar outro mesmo assim?'))return;if(editingId){let i=exercises().findIndex(x=>x.id===editingId);if(i<0)return;exercises()[i]=rec}else exercises().push(rec);if(persist()){$('exerciseMsg').textContent='Exercício salvo.';$('minutes').value='';$('km').value='';$('notes').value='';editingId=null;$('saveExercise').textContent='Salvar exercício';$('cancelEdit').classList.add('hidden');refresh()}};$('exercisesTable').onclick=ev=>{let b=ev.target.closest('button');if(!b)return;if(b.dataset.editExercise){let x=exercises().find(x=>x.id===b.dataset.editExercise);if(!x)return;editingId=x.id;$('exerciseDate').value=x.date;$('activity').value=x.activity;$('activity').onchange();$('series').value=x.series||'';$('minutes').value=x.minutes??'';$('km').value=x.km??'';$('notes').value=x.notes||'';$('saveExercise').textContent='Salvar alterações';$('cancelEdit').classList.remove('hidden');$('exerciseMsg').textContent='Editando exercício de '+df(x.date)+'.';window.scrollTo(0,0)}else if(b.dataset.delExercise&&confirm('Excluir este exercício?')){db[user].exercises=exercises().filter(x=>x.id!==b.dataset.delExercise);if(persist())refresh()}};
+$('saveGoals').onclick=()=>{
+ let lean=$('lean').value===''?null:Number($('lean').value),mode=$('bandMode').value,
+ optimal=mode==='custom'?Number($('optimal').value):12,good=mode==='custom'?Number($('good').value):15,medium=mode==='custom'?Number($('medium').value):20,poor=mode==='custom'?Number($('poor').value):25;
+ let targetMode=$('targetMode').value,targetValue=$('targetValue').value===''?null:Number($('targetValue').value);
+ let targetWeight=targetValue===null?null:targetMode==='fat'?lean/(1-targetValue/100):targetValue;
+ if((lean!==null&&(!Number.isFinite(lean)||lean<=0||lean>200))||!(0<optimal&&optimal<good&&good<medium&&medium<poor&&poor<70)||
+ (targetValue!==null&&(!(targetValue>0)||(targetMode==='fat'&&targetValue>=70)||!(lean>0)||!(targetWeight>=lean)||!Number.isFinite(targetWeight)))){
+ $('goalsMsg').textContent='Confira a massa magra, os limites em ordem crescente e a meta.';return}
+ goals[user]={lean,optimal,good,medium,poor,bandMode:mode,targetMode,targetValue};
+ if(persist()){$('goalsMsg').textContent='Objetivos salvos.';fillGoals();refresh()}
+};
+function stamp(){let d=new Date(),pad=n=>String(n).padStart(2,'0');return ''+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'_'+pad(d.getHours())+pad(d.getMinutes())}function download(name,content,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}$('export').onclick=()=>download(stamp()+'_AppSaude_Backup.json',JSON.stringify({version:'1.01',exportedAt:new Date().toISOString(),profiles:db,goals},null,2),'application/json');$('exportCsv').onclick=()=>{let rows=[['perfil','tipo','data','peso_kg','atividade','serie','duracao_min','distancia_km','observacoes']];for(let u of ['Daniel','Fernanda']){db[u].weights.forEach(w=>rows.push([u,'peso',w.date,w.value,'','','','','']));db[u].exercises.forEach(e=>rows.push([u,'exercicio',e.date,'',e.activity,e.series,e.minutes??'',e.km??'',e.notes??'']))}let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');download(stamp()+'_AppSaude_Dados.csv',csv,'text/csv;charset=utf-8')};$('import').onchange=async ev=>{let file=ev.target.files[0];if(!file)return;try{let o=JSON.parse(await file.text()),d=o.profiles??o;if(!valid(d))throw Error('Estrutura de perfis incompatível');for(let u of ['Daniel','Fernanda']){for(let w of d[u].weights)if(!/^\d{4}-\d\d-\d\d$/.test(w.date)||!Number.isFinite(Number(w.value))||Number(w.value)<=0)throw Error('Pesagem inválida');for(let e of d[u].exercises)if(!/^\d{4}-\d\d-\d\d$/.test(e.date)||typeof e.activity!=='string'||!e.id)throw Error('Exercício inválido')}if(confirm('Substituir todos os registros locais pelo backup? Faça antes uma exportação se tiver dados novos.')){db=clone(d);if(o.goals&&o.goals.Daniel&&o.goals.Fernanda)goals=clone(o.goals);else goals=clone(defaults);if(persist()){weightOnDate();fillGoals();refresh();alert('Backup importado com sucesso.')}}}catch(err){alert('Não foi possível importar: '+err.message)}finally{ev.target.value=''}};
+$('weightDate').value=today();$('exerciseDate').value=today();$('activity').onchange();fillGoals();weightOnDate();refresh();persist();})();</script><script>if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')) {window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script></body></html>
