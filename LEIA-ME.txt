@@ -1,19 +1,15 @@
-EQUILIBRA 1.03 — ATUALIZAÇÃO DO APLICATIVO INSTALADO
+Equilibra 1.04 — Atualização de 1.03
 
-ALTERAÇÕES
-- Seletor de perfil: caixa mais baixa (27 px), com margens verticais menores.
-- Gráfico Evolução do peso: escala vertical de peso exibida nas duas extremidades (esquerda e direita), com novos pontos preservados e arraste horizontal inalterado.
-- Margem superior do menu fixo aumentada em 8 px para dar mais respiro abaixo da barra de status do Android.
-- Versão da tela Sobre corrigida.
-- Mesma configuração PWA, arquivos e chaves de armazenamento; ícones e seletores continuam como na 1.02.
+Publicar todos os arquivos deste ZIP na raiz do MESMO repositório GitHub Pages.
+NÃO desinstale o aplicativo. NÃO publique backup JSON com dados pessoais.
 
-COMO ATUALIZAR
-1. Faça backup JSON em Ajustes > Exportar JSON, caso haja novos registros.
-2. Acesse https://github.com/danielkcoelho/Equilibra
-3. Escolha Add file > Upload files e envie os 7 arquivos DESCOMPACTADOS para a RAIZ do repositório, substituindo os anteriores.
-4. Confirme em Commit changes. Aguarde a publicação pelo GitHub Pages.
-5. Abra o Equilibra instalado, com internet, e atualize a tela se necessário. NÃO desinstale o aplicativo nem limpe seus dados.
+Novidades:
+- Resumo: último peso, meta e distância até a meta.
+- Gordura (%) permanece na barra colorida.
+- Texto explicativo abreviado; escala (kg) alinhada aos números.
+- Referência corporal opcional: massa magra ou peso + percentual de gordura da mesma avaliação.
+- Limite Ótimo padrão de 10%; configurações personalizadas pré-existentes mantidas.
+- Atualização automática quando o aplicativo reabre ou fica visível; preservação de alterações em andamento.
+- Sem login e sem sincronização: Supabase planejado para 1.05.
 
-NÃO ENVIE AO GITHUB o ZIP nem qualquer arquivo de backup JSON.
-DADOS: o pacote não contém pesagens, atividades ou metas pessoais.
-VALIDAÇÃO: conferir a versão 1.03, o alinhamento do cabeçalho, o respiro acima do menu fixo e os números nas duas extremidades do gráfico após arrastá-lo.
+Atenção: os dados locais permanecem no armazenamento do mesmo endereço/origem. Faça backup JSON antes de publicar; teste no celular após atualizar.
