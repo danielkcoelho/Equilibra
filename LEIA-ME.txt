@@ -1,33 +1,19 @@
-EQUILIBRA 1.02 — ATUALIZAÇÃO DO APLICATIVO JÁ INSTALADO
+EQUILIBRA 1.03 — ATUALIZAÇÃO DO APLICATIVO INSTALADO
 
-ANTES DE ATUALIZAR:
-No Equilibra instalado, abra Ajustes > Exportar JSON e guarde o arquivo de backup.
+ALTERAÇÕES
+- Seletor de perfil: caixa mais baixa (27 px), com margens verticais menores.
+- Gráfico Evolução do peso: escala vertical de peso exibida nas duas extremidades (esquerda e direita), com novos pontos preservados e arraste horizontal inalterado.
+- Margem superior do menu fixo aumentada em 8 px para dar mais respiro abaixo da barra de status do Android.
+- Versão da tela Sobre corrigida.
+- Mesma configuração PWA, arquivos e chaves de armazenamento; ícones e seletores continuam como na 1.02.
 
-PUBLICAÇÃO NO GITHUB:
-Repositório: https://github.com/danielkcoelho/Equilibra
-Substitua na RAIZ do repositório os 7 arquivos deste pacote, mantendo os nomes originais.
-O nome de cada arquivo no GitHub precisa continuar EXATAMENTE o mesmo.
-Não envie o arquivo ZIP nem seu backup JSON (pesagens e exercícios).
-O endereço instalado permanece https://danielkcoelho.github.io/Equilibra/
+COMO ATUALIZAR
+1. Faça backup JSON em Ajustes > Exportar JSON, caso haja novos registros.
+2. Acesse https://github.com/danielkcoelho/Equilibra
+3. Escolha Add file > Upload files e envie os 7 arquivos DESCOMPACTADOS para a RAIZ do repositório, substituindo os anteriores.
+4. Confirme em Commit changes. Aguarde a publicação pelo GitHub Pages.
+5. Abra o Equilibra instalado, com internet, e atualize a tela se necessário. NÃO desinstale o aplicativo nem limpe seus dados.
 
-APÓS PUBLICAÇÃO:
-Abra o Equilibra com internet; se necessário, feche-o e abra-o novamente.
-Quando surgir aviso de atualização, toque em 'Atualizar agora'. Não desinstale o aplicativo.
-Se o visual antigo persistir, abra o endereço pelo navegador, espere carregar, feche e abra o app.
-
-AJUSTES:
-- Respeito à barra de status do Android no modo instalado (safe-area + compensação Samsung).
-- Abas fixas abaixo da barra de status.
-- Perfil mais compacto no cabeçalho.
-- Seleção com toque único, sem diálogo nativo Concluir.
-- Gráfico de evolução e demais telas preservados.
-- Cache da PWA revisado para atualização, com aviso não intrusivo.
-
-DADOS:
-Nenhum dado pessoal está embutido nos arquivos de publicação.
-Os registros locais são preservados quando se atualizam os arquivos no mesmo endereço.
-Nunca apague os dados do site ou desinstale o aplicativo sem um backup JSON atualizado.
-
-OBSERVAÇÃO:
-A área de status varia conforme o dispositivo; se houver sobra ou corte no Samsung,
-mande uma captura da v1.02 instalada para ajuste fino da altura de proteção.
+NÃO ENVIE AO GITHUB o ZIP nem qualquer arquivo de backup JSON.
+DADOS: o pacote não contém pesagens, atividades ou metas pessoais.
+VALIDAÇÃO: conferir a versão 1.03, o alinhamento do cabeçalho, o respiro acima do menu fixo e os números nas duas extremidades do gráfico após arrastá-lo.

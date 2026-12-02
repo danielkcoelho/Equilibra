@@ -1,5 +1,5 @@
-/* Equilibra 1.02 — recursos públicos; dados pessoais permanecem fora do cache. */
-const CACHE='equilibra-1.02-v1';
+/* Equilibra 1.03 — recursos públicos; dados pessoais permanecem fora do cache. */
+const CACHE='equilibra-1.03-v1';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-32.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
