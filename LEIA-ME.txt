@@ -1,15 +1,33 @@
-EQUILIBRA 1.01 — PRIMEIRA PWA
+EQUILIBRA 1.02 — ATUALIZAÇÃO DO APLICATIVO JÁ INSTALADO
 
-1. No GitHub, crie um repositório público (ex.: equilibra).
-2. Envie os seis arquivos desta pasta para a raiz do repositório (não envie seu JSON pessoal).
-3. Settings > Pages > Build and deployment > Deploy from a branch > main / (root) > Save.
-4. Aguarde a publicação e abra no Chrome Android o endereço informado em Pages (normalmente https://USUARIO.github.io/equilibra/).
-5. No menu do Chrome, escolha Instalar app ou Adicionar à tela inicial.
-6. Abra o app instalado, vá a Ajustes > Importar backup JSON e selecione seu arquivo de backup pessoal.
-7. Confira os registros e exporte um backup de teste.
+ANTES DE ATUALIZAR:
+No Equilibra instalado, abra Ajustes > Exportar JSON e guarde o arquivo de backup.
 
-IMPORTANTE: a publicação é pública; os arquivos do site NÃO contêm registros pessoais. O JSON permanece no seu dispositivo e NÃO deve ser enviado ao GitHub.
+PUBLICAÇÃO NO GITHUB:
+Repositório: https://github.com/danielkcoelho/Equilibra
+Substitua na RAIZ do repositório os 7 arquivos deste pacote, mantendo os nomes originais.
+O nome de cada arquivo no GitHub precisa continuar EXATAMENTE o mesmo.
+Não envie o arquivo ZIP nem seu backup JSON (pesagens e exercícios).
+O endereço instalado permanece https://danielkcoelho.github.io/Equilibra/
 
-A PWA guarda dados no armazenamento local do navegador/origem. Dados não são sincronizados entre aparelhos. Não limpe os dados do site sem backup. A instalação não importa automaticamente registros de um HTML aberto por arquivo; use Importar backup JSON.
+APÓS PUBLICAÇÃO:
+Abra o Equilibra com internet; se necessário, feche-o e abra-o novamente.
+Quando surgir aviso de atualização, toque em 'Atualizar agora'. Não desinstale o aplicativo.
+Se o visual antigo persistir, abra o endereço pelo navegador, espere carregar, feche e abra o app.
 
-O serviço GitHub Pages não exige domínio comprado. Se o endereço mudar futuramente, será necessário importar o backup no novo endereço, pois os dados locais não migram automaticamente.
+AJUSTES:
+- Respeito à barra de status do Android no modo instalado (safe-area + compensação Samsung).
+- Abas fixas abaixo da barra de status.
+- Perfil mais compacto no cabeçalho.
+- Seleção com toque único, sem diálogo nativo Concluir.
+- Gráfico de evolução e demais telas preservados.
+- Cache da PWA revisado para atualização, com aviso não intrusivo.
+
+DADOS:
+Nenhum dado pessoal está embutido nos arquivos de publicação.
+Os registros locais são preservados quando se atualizam os arquivos no mesmo endereço.
+Nunca apague os dados do site ou desinstale o aplicativo sem um backup JSON atualizado.
+
+OBSERVAÇÃO:
+A área de status varia conforme o dispositivo; se houver sobra ou corte no Samsung,
+mande uma captura da v1.02 instalada para ajuste fino da altura de proteção.

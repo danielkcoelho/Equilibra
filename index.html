@@ -1,4 +1,4 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#11536d"><title>Equilibra · 1.01</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="apple-touch-icon" href="icon-192.png">
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#11536d"><title>Equilibra · 1.02</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#193449;background:#f2f6fa}*{box-sizing:border-box}body{margin:0}header{background:#11536d;color:white;padding:16px}header .inner{max-width:960px;margin:auto;display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:1.3rem;margin:0}h2{font-size:1.08rem;margin:0 0 14px}h3{font-size:.97rem;margin:14px 0 9px}main{max-width:960px;margin:auto;padding:14px}label{display:block;font-weight:650;font-size:.88rem;margin:0 0 6px;text-align:left}input,select,button{font:inherit;border:1px solid #b7cad4;border-radius:9px;padding:10px;min-width:0}input,select{width:100%;background:white;color:#193449}button{background:#e8f3f8;color:#11536d;cursor:pointer;font-weight:650}button.primary{background:#11617d;color:white;border-color:#11617d}button.danger{background:#fff1f1;color:#a12f39;border-color:#f0c7c7}button.small{font-size:.82rem;padding:6px 9px}.card{background:white;border-radius:15px;padding:19px;margin:14px 0;box-shadow:0 3px 14px #163b5410}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;background:white;border-radius:12px;padding:5px;position:sticky;top:0;z-index:2;box-shadow:0 2px 9px #163b5410}.tab{border:0;background:transparent;padding:11px 3px;font-size:.9rem}.tab.active{background:#11536d;color:white}.panel{display:none}.panel.active{display:block}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}.weight-row{display:flex;gap:8px;width:100%;align-items:stretch}.weight-row button{flex:0 0 52px;font-size:1.35rem}.weight-row input{flex:1;width:1px;font-size:1.18rem;text-align:center;font-weight:650}.actions{display:flex;gap:9px;margin-top:13px}.actions>*{flex:1}.muted,small{color:#667f8f}.muted{font-size:.88rem}.stat{font-size:1.45rem;color:#11617d;font-weight:750}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:15px}.table-wrap{overflow-x:auto}.table-wrap.full{max-height:340px;overflow:auto;border:1px solid #e3ebf0;border-radius:9px}table{border-collapse:collapse;width:100%;font-size:.88rem}td,th{padding:9px 7px;border-bottom:1px solid #e4ecf0;text-align:left;white-space:nowrap}th{background:white;position:sticky;top:0}td:last-child{text-align:right}.linkbtn{border:0;background:none;color:#11617d;padding:9px 0;text-decoration:underline}.hidden{display:none!important}.note{background:#eef5f8;border-radius:9px;padding:11px;font-size:.86rem;color:#3b6174}.band-legend{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.band-legend span{font-size:.76rem;padding:5px 8px;border-radius:6px}.pill{display:inline-block;border-radius:6px;padding:4px 8px;font-weight:700;font-size:.85rem}svg{width:100%;height:auto;min-height:220px}#chart text{font-size:11px;fill:#526c7b}.file-label{border:1px dashed #9eb9c7;padding:10px;border-radius:9px;display:block;text-align:center;cursor:pointer}.file-label input{display:none}.header-profile{width:160px}.header-profile label{color:#d4e9f0}.header-profile select{padding:8px}.objective-input{max-width:210px}.footer{color:#667f8f;font-size:.78rem;text-align:center;margin:20px 0}.row-inline{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.status{min-height:19px} @media(max-width:550px){main{padding:10px}.card{padding:15px}.tab{font-size:.79rem;padding:11px 2px}.weight-row button{flex-basis:46px}.header-profile{width:145px}td,th{padding:8px 5px}}
 
@@ -113,8 +113,46 @@ header .header-profile{display:flex;flex-direction:column;justify-content:center
 header .header-profile label{order:0}
 header .header-profile select{order:1;width:100%;height:38px;font-size:1rem!important;padding:3px 22px 3px 5px!important}
 @media(max-width:390px){header{padding:12px 9px}header .inner{grid-template-columns:48px minmax(0,1fr) minmax(99px,115px);gap:7px}.header-logo{width:48px;height:48px}header .brand h1{font-size:clamp(1.2rem,5.5vw,1.55rem)}header .header-profile select{font-size:.91rem!important}}
+
+/* Equilibra 1.02 — respeitar a barra de status do Android sem esconder o relógio/bateria.
+   Em navegadores que reportam safe-area, usa-se o valor real; no Samsung PWA
+   standalone, que pode informar zero apesar de desenhar a barra por cima,
+   aplica-se um espaço de 26 CSS px (ajustável após teste no aparelho). */
+:root{--status-safe-top:env(safe-area-inset-top,0px);--status-fallback:0px;--app-safe-top:max(var(--status-safe-top),var(--status-fallback))}
+@media(display-mode:standalone){:root{--status-fallback:26px}}
+body{padding-top:var(--app-safe-top)}
+.tabs{top:var(--app-safe-top)!important}
+header{padding-top:12px;padding-bottom:12px}
+header .inner{grid-template-columns:52px minmax(0,1fr) minmax(103px,130px);gap:9px}
+.header-logo{width:52px;height:52px}
+.header-logo img{border-radius:11px}
+header .brand{gap:3px}
+header .brand h1{font-size:clamp(1.28rem,5.6vw,2.25rem)}
+header .header-profile{gap:4px}
+header .header-profile select{height:32px;font-size:.96rem!important}
+@media(max-width:390px){header{padding:10px 9px}header .inner{grid-template-columns:46px minmax(0,1fr) minmax(100px,117px);gap:7px}.header-logo{width:46px;height:46px}header .brand h1{font-size:clamp(1.17rem,5.5vw,1.55rem)}}
+/* Seletores instantâneos acessíveis: o select original é mantido para a lógica de dados. */
+.quick-select-wrap{position:relative;width:100%;min-width:0}
+.quick-native{position:absolute!important;inset:0!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;overflow:hidden!important}
+.quick-select-trigger{width:100%;min-height:42px;background:#fff;color:#193449;border:1px solid #b7cad4;border-radius:9px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:left;font-weight:500}
+.quick-select-trigger:focus-visible,.quick-select-menu button:focus-visible{outline:2px solid #11617d;outline-offset:2px}
+.quick-select-trigger::after{content:'⌄';font-size:1.1rem;line-height:1;color:#527181;flex:none}
+.quick-select-menu{position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:500;background:#fff;color:#193449;border:1px solid #b7cad4;border-radius:9px;box-shadow:0 8px 26px #123a4a35;max-height:min(45vh,280px);overflow:auto;overscroll-behavior:contain}
+.quick-select-menu[hidden]{display:none!important}
+.quick-select-menu.open-up{top:auto;bottom:calc(100% + 4px)}
+.quick-select-menu button{display:block;border:0;border-radius:0;background:#fff;color:#193449;width:100%;padding:12px 10px;text-align:left;font-size:.96rem;font-weight:500}
+.quick-select-menu button+button{border-top:1px solid #e4ecf0}
+.quick-select-menu button[aria-selected=true]{color:#11617d;font-weight:750;background:#eef5f8}
+.quick-select-wrap:has(.quick-native:disabled) .quick-select-trigger{background:#f0f3f5;color:#506674}
+.header-profile .quick-select-trigger{height:32px;min-height:32px;padding:3px 7px;font-size:.96rem}
+.header-profile .quick-select-trigger::after{font-size:1rem}
+@media(max-width:390px){.header-profile .quick-select-trigger{font-size:.90rem}}
+/* Atualizações nunca recarregam uma edição sem decisão do usuário. */
+#updateBanner{position:fixed;bottom:12px;left:12px;right:12px;z-index:1000;max-width:540px;margin:0 auto;background:#11536d;color:white;border-radius:12px;padding:12px;box-shadow:0 5px 20px #123a4a66;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.86rem}
+#updateBanner[hidden]{display:none!important}
+#updateBanner button{background:#fff;color:#11536d;flex:none;padding:8px 10px}
 </style></head><body>
-<header><div class="inner"><div class="header-logo"><img src="icon-192.png" width="58" height="58" alt="Ícone do Equilibra"></div><div class="brand"><span class="version"><button type="button" class="version-link" id="openNews" aria-label="Abrir novidades da Versão 1.01">Versão 1.01 <span class="version-info" aria-hidden="true">i</span></button></span><h1>Equilibra</h1></div><div class="header-profile"><label for="user">Perfil</label><select id="user" aria-label="Selecionar perfil"><option>Daniel</option><option>Fernanda</option></select></div></div></header>
+<header><div class="inner"><div class="header-logo"><img src="icon-192.png" width="58" height="58" alt="Ícone do Equilibra"></div><div class="brand"><span class="version"><button type="button" class="version-link" id="openNews" aria-label="Abrir novidades da Versão 1.02">Versão 1.02 <span class="version-info" aria-hidden="true">i</span></button></span><h1>Equilibra</h1></div><div class="header-profile"><label for="user">Perfil</label><select id="user" aria-label="Selecionar perfil"><option>Daniel</option><option>Fernanda</option></select></div></div></header>
 <main><nav class="tabs" aria-label="Navegação"><button class="tab active" data-tab="peso">Peso</button><button class="tab" data-tab="exercicios">Exercícios</button><button class="tab" data-tab="ajustes">Ajustes</button></nav>
 <section class="panel active" id="panel-peso"><div class="card"><h2>Registrar peso</h2><div class="grid"><div><label for="weightDate">Data</label><input id="weightDate" type="date"></div><div><label for="weight">Peso (kg)</label><div class="weight-row"><button id="minus" aria-label="Diminuir 0,1 kg">−</button><input id="weight" type="number" inputmode="decimal" min="1" max="500" step="0.1" placeholder="00,0"><button id="plus" aria-label="Aumentar 0,1 kg">+</button></div></div></div><div class="actions"><button id="saveWeight" class="primary">Salvar peso</button><button id="clearWeight">Limpar campo</button></div><p id="weightMsg" class="muted status" aria-live="polite"></p></div>
 <div class="card"><h2>Resumo</h2><div class="summary"><div><div class="muted">Último peso</div><div class="stat" id="latestWeight">—</div></div><div><div class="muted">Gordura estimada</div><div class="stat" id="fatPct">—</div></div></div>
@@ -130,8 +168,9 @@ header .header-profile select{order:1;width:100%;height:38px;font-size:1rem!impo
 <div class="actions"><button id="saveGoals" class="primary">Salvar objetivos</button></div><p id="goalsMsg" class="muted status" aria-live="polite"></p><div id="goalsTable"></div></div>
 <div class="card"><h2>Backup e transferência</h2><p class="muted">O backup JSON inclui os dois perfis, pesagens, exercícios e objetivos. Os arquivos recebem data e horário no início do nome.</p><div class="actions" style="flex-wrap:wrap"><button id="export">Exportar JSON</button><button id="exportCsv">Exportar CSV</button></div><label class="file-label" for="import" style="margin-top:12px">Importar backup JSON<input id="import" type="file" accept=".json,application/json"></label><p class="note">A importação substitui os dados locais após confirmação. Exporte um backup antes de importar.</p></div>
 <div class="card"><h2>Armazenamento</h2><p class="muted">Os dados ficam armazenados localmente neste aparelho, mesmo com o aplicativo instalado, e não sincronizam entre dispositivos. O seletor de perfil não é um login. Faça backups JSON periódicos, especialmente antes de trocar de aparelho, limpar os dados do navegador ou reinstalar o aplicativo.</p><p class="muted">A versão pública começa sem registros pessoais. Para recuperar seus dados anteriores, importe seu backup JSON em Ajustes. Faça novos backups regularmente.</p></div></section>
-<section class="panel" id="panel-versoes"><div class="card"><h2>Novidades da versão atual — 1.01</h2><p>Primeira versão instalável (PWA), com ícone próprio, favicon, funcionamento offline após a primeira visita e cabeçalho em três colunas. Dados pessoais removidos da distribuição pública; importação do backup JSON preservada. Visual e funcionalidades da 0.13 mantidos.</p></div><div class="card"><h2>Histórico das versões anteriores</h2><p><strong>0.13:</strong> revisão do cabeçalho e dos espaçamentos; indicadores padronizados, controles de peso ajustados e página de novidades simplificada.</p><p><strong>0.12:</strong> ajustes finos no gráfico de faixas de peso: separação do marcador, números da escala sem “kg” repetido e alinhamento dos nomes das faixas; variação semanal com rótulo simplificado.</p><p><strong>0.11:</strong> variação semanal baseada nas médias de dois períodos consecutivos de sete dias; registro de peso e status compactados; escala colorida iniciando em 5% ou cinco pontos abaixo do limite Ótimo, com expansão automática do limite superior.</p><p><strong>0.10:</strong> evolução do peso incorporada à aba Peso, com variações diária e semanal; totais nos históricos; menu reduzido a Peso, Exercícios e Ajustes; Novidades acessível pelo cabeçalho.</p><p><strong>0.09:</strong> refinamento da barra colorida e do cabeçalho; expansão automática da faixa Péssimo; perfil e créditos ajustados.</p><p><strong>0.08 e 0.07:</strong> aperfeiçoamentos na apresentação das faixas de gordura, dos limites configuráveis e da navegação em dispositivos móveis.</p><p><strong>0.06:</strong> evolução da identidade visual do Equilibra e organização dos controles de peso e objetivos.</p></div><div class="card"><h2>Sobre esta versão</h2><div class="credits-lines"><div><strong>Desenvolvedor:</strong> Daniel Kühner Coelho</div><div><strong>Aplicativo:</strong> Equilibra</div><div><strong>Versão:</strong> 1.01</div></div><p class="muted">Aplicativo web instalável (PWA), com funcionamento offline após a primeira visita e armazenamento local no dispositivo.</p></div></section>
-<p class="footer">Equilibra 1.01 · Dados locais</p></main>
+<section class="panel" id="panel-versoes"><div class="card"><h2>Novidades da versão atual — 1.02</h2><p>Correção do cabeçalho e do menu fixo para respeitar a barra de status do Android no modo instalado; campo de perfil mais compacto; seletores de perfil, atividades e demais opções com escolha imediata, sem botão “Concluir”. Atualização do mecanismo de cache da PWA, preservando os dados locais e o gráfico original.</p></div><div class="card"><h2>Histórico das versões anteriores</h2><p><strong>1.01:</strong> primeira versão instalável (PWA), ícone próprio, funcionamento offline, cabeçalho de três colunas e distribuição pública sem dados pessoais.</p><p><strong>0.13:</strong> revisão do cabeçalho e dos espaçamentos; indicadores padronizados, controles de peso ajustados e página de novidades simplificada.</p><p><strong>0.12:</strong> ajustes finos no gráfico de faixas de peso: separação do marcador, números da escala sem “kg” repetido e alinhamento dos nomes das faixas; variação semanal com rótulo simplificado.</p><p><strong>0.11:</strong> variação semanal baseada nas médias de dois períodos consecutivos de sete dias; registro de peso e status compactados; escala colorida iniciando em 5% ou cinco pontos abaixo do limite Ótimo, com expansão automática do limite superior.</p><p><strong>0.10:</strong> evolução do peso incorporada à aba Peso, com variações diária e semanal; totais nos históricos; menu reduzido a Peso, Exercícios e Ajustes; Novidades acessível pelo cabeçalho.</p><p><strong>0.09:</strong> refinamento da barra colorida e do cabeçalho; expansão automática da faixa Péssimo; perfil e créditos ajustados.</p><p><strong>0.08 e 0.07:</strong> aperfeiçoamentos na apresentação das faixas de gordura, dos limites configuráveis e da navegação em dispositivos móveis.</p><p><strong>0.06:</strong> evolução da identidade visual do Equilibra e organização dos controles de peso e objetivos.</p></div><div class="card"><h2>Sobre esta versão</h2><div class="credits-lines"><div><strong>Desenvolvedor:</strong> Daniel Kühner Coelho</div><div><strong>Aplicativo:</strong> Equilibra</div><div><strong>Versão:</strong> 1.01</div></div><p class="muted">Aplicativo web instalável (PWA), com funcionamento offline após a primeira visita e armazenamento local no dispositivo.</p></div></section>
+<p class="footer">Equilibra 1.02 · Dados locais</p></main>
+<div id="updateBanner" hidden role="status"><span>Nova versão do Equilibra disponível.</span><button type="button" id="reloadApp">Atualizar agora</button></div>
 <script id="initial-data" type="application/json">{"Daniel":{"weights":[],"exercises":[]},"Fernanda":{"weights":[],"exercises":[]}}</script>
 <script>(()=>{'use strict';const $=id=>document.getElementById(id), KEY='app_saude_v04_2026',OLDKEY='app_saude_v03_2026',GOALSKEY='app_saude_goals_v04_2026';const seeded=JSON.parse($('initial-data').textContent);const blank=()=>({Daniel:{weights:[],exercises:[]},Fernanda:{weights:[],exercises:[]}});const clone=x=>JSON.parse(JSON.stringify(x));function valid(d){return d&&['Daniel','Fernanda'].every(u=>d[u]&&Array.isArray(d[u].weights)&&Array.isArray(d[u].exercises))}function read(){for(let key of [KEY,OLDKEY]){try{let d=JSON.parse(localStorage.getItem(key));if(valid(d))return clone(d)}catch(e){}}return clone(seeded)}let db=read(),user='Daniel',expanded={weights:false,exercises:false},editingId=null;const defaults={Daniel:{lean:62,optimal:12,good:15,medium:20,poor:25,bandMode:'default',targetMode:'fat',targetValue:15},Fernanda:{lean:null,optimal:12,good:15,medium:20,poor:25,bandMode:'default',targetMode:'fat',targetValue:null}};
 function effective(g){return g.bandMode==='custom'?{...g,poor:Number.isFinite(Number(g.poor))&&g.poor!=null?Number(g.poor):25}:{...g,optimal:12,good:15,medium:20,poor:25}};function readGoals(){try{let g=JSON.parse(localStorage.getItem(GOALSKEY));if(g&&g.Daniel&&g.Fernanda)return g}catch(e){}return clone(defaults)}let goals=readGoals();const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};const fmt=n=>Number(n).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});const df=s=>{let [y,m,d]=s.split('-');return `${d}/${m}/${y}`};const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const weights=()=>db[user].weights,exercises=()=>db[user].exercises;function persist(){try{localStorage.setItem(KEY,JSON.stringify(db));localStorage.setItem(GOALSKEY,JSON.stringify(goals));return true}catch(e){alert('Falha ao gravar dados locais. Exporte um backup e confira o espaço disponível.');return false}}function sortedWeights(){return [...weights()].sort((a,b)=>b.date.localeCompare(a.date))}function sortedExercises(){return [...exercises()].sort((a,b)=>b.date.localeCompare(a.date))}function lastWeightFor(date){return sortedWeights().find(w=>w.date<=date)}
@@ -237,5 +276,86 @@ $('saveGoals').onclick=()=>{
  goals[user]={lean,optimal,good,medium,poor,bandMode:mode,targetMode,targetValue};
  if(persist()){$('goalsMsg').textContent='Objetivos salvos.';fillGoals();refresh()}
 };
-function stamp(){let d=new Date(),pad=n=>String(n).padStart(2,'0');return ''+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'_'+pad(d.getHours())+pad(d.getMinutes())}function download(name,content,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}$('export').onclick=()=>download(stamp()+'_AppSaude_Backup.json',JSON.stringify({version:'1.01',exportedAt:new Date().toISOString(),profiles:db,goals},null,2),'application/json');$('exportCsv').onclick=()=>{let rows=[['perfil','tipo','data','peso_kg','atividade','serie','duracao_min','distancia_km','observacoes']];for(let u of ['Daniel','Fernanda']){db[u].weights.forEach(w=>rows.push([u,'peso',w.date,w.value,'','','','','']));db[u].exercises.forEach(e=>rows.push([u,'exercicio',e.date,'',e.activity,e.series,e.minutes??'',e.km??'',e.notes??'']))}let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');download(stamp()+'_AppSaude_Dados.csv',csv,'text/csv;charset=utf-8')};$('import').onchange=async ev=>{let file=ev.target.files[0];if(!file)return;try{let o=JSON.parse(await file.text()),d=o.profiles??o;if(!valid(d))throw Error('Estrutura de perfis incompatível');for(let u of ['Daniel','Fernanda']){for(let w of d[u].weights)if(!/^\d{4}-\d\d-\d\d$/.test(w.date)||!Number.isFinite(Number(w.value))||Number(w.value)<=0)throw Error('Pesagem inválida');for(let e of d[u].exercises)if(!/^\d{4}-\d\d-\d\d$/.test(e.date)||typeof e.activity!=='string'||!e.id)throw Error('Exercício inválido')}if(confirm('Substituir todos os registros locais pelo backup? Faça antes uma exportação se tiver dados novos.')){db=clone(d);if(o.goals&&o.goals.Daniel&&o.goals.Fernanda)goals=clone(o.goals);else goals=clone(defaults);if(persist()){weightOnDate();fillGoals();refresh();alert('Backup importado com sucesso.')}}}catch(err){alert('Não foi possível importar: '+err.message)}finally{ev.target.value=''}};
-$('weightDate').value=today();$('exerciseDate').value=today();$('activity').onchange();fillGoals();weightOnDate();refresh();persist();})();</script><script>if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')) {window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script></body></html>
+function stamp(){let d=new Date(),pad=n=>String(n).padStart(2,'0');return ''+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'_'+pad(d.getHours())+pad(d.getMinutes())}function download(name,content,type){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)}$('export').onclick=()=>download(stamp()+'_AppSaude_Backup.json',JSON.stringify({version:'1.02',exportedAt:new Date().toISOString(),profiles:db,goals},null,2),'application/json');$('exportCsv').onclick=()=>{let rows=[['perfil','tipo','data','peso_kg','atividade','serie','duracao_min','distancia_km','observacoes']];for(let u of ['Daniel','Fernanda']){db[u].weights.forEach(w=>rows.push([u,'peso',w.date,w.value,'','','','','']));db[u].exercises.forEach(e=>rows.push([u,'exercicio',e.date,'',e.activity,e.series,e.minutes??'',e.km??'',e.notes??'']))}let csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');download(stamp()+'_AppSaude_Dados.csv',csv,'text/csv;charset=utf-8')};$('import').onchange=async ev=>{let file=ev.target.files[0];if(!file)return;try{let o=JSON.parse(await file.text()),d=o.profiles??o;if(!valid(d))throw Error('Estrutura de perfis incompatível');for(let u of ['Daniel','Fernanda']){for(let w of d[u].weights)if(!/^\d{4}-\d\d-\d\d$/.test(w.date)||!Number.isFinite(Number(w.value))||Number(w.value)<=0)throw Error('Pesagem inválida');for(let e of d[u].exercises)if(!/^\d{4}-\d\d-\d\d$/.test(e.date)||typeof e.activity!=='string'||!e.id)throw Error('Exercício inválido')}if(confirm('Substituir todos os registros locais pelo backup? Faça antes uma exportação se tiver dados novos.')){db=clone(d);if(o.goals&&o.goals.Daniel&&o.goals.Fernanda)goals=clone(o.goals);else goals=clone(defaults);if(persist()){weightOnDate();fillGoals();refresh();alert('Backup importado com sucesso.')}}}catch(err){alert('Não foi possível importar: '+err.message)}finally{ev.target.value=''}};
+$('weightDate').value=today();$('exerciseDate').value=today();$('activity').onchange();fillGoals();weightOnDate();refresh();persist();})();</script><script>
+/* Equilibra 1.02: seleção imediata sem diálogo nativo "Concluir". */
+(()=>{'use strict';
+  const wrappers=[];
+  const closeAll=(except=null)=>wrappers.forEach(({menu,trigger})=>{
+    if(menu!==except){menu.hidden=true;trigger.setAttribute('aria-expanded','false')}
+  });
+  const syncAll=()=>wrappers.forEach(({native,trigger,menu})=>{
+    const chosen=native.options[native.selectedIndex];
+    const caption=trigger.querySelector('.quick-caption');
+    if(caption)caption.textContent=chosen?.textContent||'Selecione';
+    menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.value===native.value)));
+    trigger.disabled=native.disabled;
+  });
+  document.querySelectorAll('select').forEach((native,index)=>{
+    const wrap=document.createElement('div'); wrap.className='quick-select-wrap';
+    const trigger=document.createElement('button');
+    trigger.type='button';trigger.className='quick-select-trigger';
+    trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');
+    trigger.setAttribute('aria-label',native.getAttribute('aria-label')||document.querySelector('label[for="'+native.id+'"]')?.textContent||'Selecionar opção');
+    trigger.innerHTML='<span class="quick-caption"></span>';
+    const menu=document.createElement('div');menu.className='quick-select-menu';menu.hidden=true;
+    menu.id='quick-menu-'+index; menu.setAttribute('role','listbox');
+    trigger.setAttribute('aria-controls',menu.id);
+    [...native.options].forEach(opt=>{
+      const b=document.createElement('button');b.type='button';b.dataset.value=opt.value;
+      b.textContent=opt.textContent;b.setAttribute('role','option');
+      b.addEventListener('click',()=>{
+        native.value=opt.value;
+        native.dispatchEvent(new Event('change',{bubbles:true}));
+        closeAll();syncAll();trigger.focus();
+      });menu.append(b);
+    });
+    native.parentNode.insertBefore(wrap,native);wrap.append(native,trigger,menu);
+    native.classList.add('quick-native');
+    trigger.addEventListener('click',()=>{
+      const opening=menu.hidden;closeAll();const bounds=trigger.getBoundingClientRect();menu.classList.toggle('open-up',opening && window.innerHeight-bounds.bottom<240 && bounds.top>240);menu.hidden=!opening;
+      trigger.setAttribute('aria-expanded',String(opening));
+      if(opening)menu.querySelector('[aria-selected="true"]')?.scrollIntoView({block:'nearest'});
+    });
+    trigger.addEventListener('keydown',e=>{
+      if(e.key==='ArrowDown'||e.key==='Enter'||e.key===' '){
+        if(menu.hidden){e.preventDefault();trigger.click()}
+        if(!menu.hidden){e.preventDefault();menu.querySelector('[aria-selected="true"]')?.focus()}
+      }
+    });
+    native.addEventListener('change',syncAll);
+    wrappers.push({native,trigger,menu});
+  });
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('.quick-select-wrap'))closeAll();
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape')closeAll();
+  });
+  // A lógica existente altera valores de select por código ao alternar perfis e guias.
+  document.getElementById('user')?.addEventListener('change',()=>queueMicrotask(syncAll));
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>queueMicrotask(syncAll)));
+  document.getElementById('import')?.addEventListener('change',()=>queueMicrotask(syncAll));
+  syncAll();
+})();
+</script><script>
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+  const banner=document.getElementById('updateBanner');
+  const reload=document.getElementById('reloadApp');
+  reload.addEventListener('click',()=>location.reload());
+  let hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(hadController)banner.hidden=false;
+    hadController=true;
+  });
+  window.addEventListener('load',async()=>{
+    try{
+      const registration=await navigator.serviceWorker.register('./sw.js');
+      if(registration.waiting && navigator.serviceWorker.controller)banner.hidden=false;
+      document.addEventListener('visibilitychange',()=>{
+        if(document.visibilityState==='visible')registration.update().catch(()=>{});
+      });
+    }catch(e){console.warn('Atualização offline indisponível',e)}
+  });
+}
+</script></body></html>
