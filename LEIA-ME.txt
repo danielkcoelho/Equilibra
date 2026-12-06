@@ -1,14 +1,16 @@
-Equilibra 1.06 — cabeçalho e menu (base: Equilibra 1.05)
+Equilibra 1.07 — refinamento visual (base: Equilibra 1.06)
 
 Publique os OITO arquivos extraídos deste ZIP na raiz do MESMO repositório GitHub Pages.
 Não publique o ZIP nem backups JSON com informações pessoais.
 
-Alterações 1.06:
-- Equilibra na primeira linha; versão "v 1.06" embaixo, menor e discreta.
-- Quatro botões lado a lado (Peso, Exercícios, Ajustes, Novidades), com ícone e texto curto.
-- Não altera as funções dos menus nem a ordem vertical Perfil/nome; esse último ponto fica para avaliação visual.
-- Mantém as melhorias 1.05: aba persistente, calendário imediato e proteção de rascunhos.
-- Supabase e login reservados para 1.07.
+Alterações 1.07:
+- Aumenta os quatro ícones dos botões de menu; Exercícios passa a usar um halter.
+- Reduz as margens superior e inferior dos botões, sem ampliar os botões ou as fontes dos rótulos.
+- Aumenta discretamente o nome Equilibra.
+- Identificação discreta “Versão 1.07” abaixo do nome.
+- Reduz o rótulo Perfil para a mesma fonte da versão e ajusta a posição vertical no cabeçalho.
+- Mantém as funções existentes, inclusive melhorias 1.05 e 1.06.
+- Login e sincronização Supabase planejados somente para versão 2.01.
 
-Antes de publicar: faça backup JSON. Não desinstale o PWA.
-Após a publicação, confira visualmente o cabeçalho e os quatro botões no Samsung.
+Antes de publicar: exporte um backup JSON no app atual. Não desinstale o PWA.
+Depois de publicar, valide o layout e a atualização no Samsung.
