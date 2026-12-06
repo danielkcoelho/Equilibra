@@ -1,4 +1,4 @@
-Equilibra 1.04 — Atualização de 1.03
+Equilibra 1.05 — Atualização de 1.03
 
 Publicar todos os arquivos deste ZIP na raiz do MESMO repositório GitHub Pages.
 NÃO desinstale o aplicativo. NÃO publique backup JSON com dados pessoais.
@@ -13,3 +13,5 @@ Novidades:
 - Sem login e sem sincronização: Supabase planejado para 1.05.
 
 Atenção: os dados locais permanecem no armazenamento do mesmo endereço/origem. Faça backup JSON antes de publicar; teste no celular após atualizar.
+
+Novidades 1.05: aba mantida após atualização; calendário próprio com seleção imediata; atualização silenciosa e proteção de rascunhos.
