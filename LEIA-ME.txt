@@ -1,17 +1,14 @@
-Equilibra 1.05 — Atualização de 1.03
+Equilibra 1.06 — cabeçalho e menu (base: Equilibra 1.05)
 
-Publicar todos os arquivos deste ZIP na raiz do MESMO repositório GitHub Pages.
-NÃO desinstale o aplicativo. NÃO publique backup JSON com dados pessoais.
+Publique os OITO arquivos extraídos deste ZIP na raiz do MESMO repositório GitHub Pages.
+Não publique o ZIP nem backups JSON com informações pessoais.
 
-Novidades:
-- Resumo: último peso, meta e distância até a meta.
-- Gordura (%) permanece na barra colorida.
-- Texto explicativo abreviado; escala (kg) alinhada aos números.
-- Referência corporal opcional: massa magra ou peso + percentual de gordura da mesma avaliação.
-- Limite Ótimo padrão de 10%; configurações personalizadas pré-existentes mantidas.
-- Atualização automática quando o aplicativo reabre ou fica visível; preservação de alterações em andamento.
-- Sem login e sem sincronização: Supabase planejado para 1.05.
+Alterações 1.06:
+- Equilibra na primeira linha; versão "v 1.06" embaixo, menor e discreta.
+- Quatro botões lado a lado (Peso, Exercícios, Ajustes, Novidades), com ícone e texto curto.
+- Não altera as funções dos menus nem a ordem vertical Perfil/nome; esse último ponto fica para avaliação visual.
+- Mantém as melhorias 1.05: aba persistente, calendário imediato e proteção de rascunhos.
+- Supabase e login reservados para 1.07.
 
-Atenção: os dados locais permanecem no armazenamento do mesmo endereço/origem. Faça backup JSON antes de publicar; teste no celular após atualizar.
-
-Novidades 1.05: aba mantida após atualização; calendário próprio com seleção imediata; atualização silenciosa e proteção de rascunhos.
+Antes de publicar: faça backup JSON. Não desinstale o PWA.
+Após a publicação, confira visualmente o cabeçalho e os quatro botões no Samsung.
