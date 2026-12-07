@@ -1,16 +1,18 @@
-Equilibra 1.07 — refinamento visual (base: Equilibra 1.06)
+Equilibra 1.08 — ajustes visuais e de orientação (base: Equilibra 1.07)
 
-Publique os OITO arquivos extraídos deste ZIP na raiz do MESMO repositório GitHub Pages.
-Não publique o ZIP nem backups JSON com informações pessoais.
+Publicação: extraia e envie os OITO arquivos para a raiz do MESMO repositório GitHub Pages.
+Não envie o ZIP ou backups JSON com dados pessoais para o GitHub.
 
-Alterações 1.07:
-- Aumenta os quatro ícones dos botões de menu; Exercícios passa a usar um halter.
-- Reduz as margens superior e inferior dos botões, sem ampliar os botões ou as fontes dos rótulos.
-- Aumenta discretamente o nome Equilibra.
-- Identificação discreta “Versão 1.07” abaixo do nome.
-- Reduz o rótulo Perfil para a mesma fonte da versão e ajusta a posição vertical no cabeçalho.
-- Mantém as funções existentes, inclusive melhorias 1.05 e 1.06.
-- Login e sincronização Supabase planejados somente para versão 2.01.
+Mudanças 1.08:
+- Faixa branca opaca atrás dos quatro botões do menu, inclusive durante a rolagem.
+- Altura visual do menu e cabeçalho harmonizada sem aumentar os botões.
+- Espaçamento discretamente maior entre logotipo e marca Equilibra.
+- Correção de áreas seguras laterais SOMENTE na orientação horizontal;
+  considera os dois sentidos de rotação, preservando a largura útil na vertical.
+- Versão atualizada no app, manifesto de cache e controle de atualização.
+- Dados, lógica de registros e compatibilidade do backup preservados.
 
-Antes de publicar: exporte um backup JSON no app atual. Não desinstale o PWA.
-Depois de publicar, valide o layout e a atualização no Samsung.
+ANTES de publicar: exporte backup JSON da 1.07. Não desinstale o PWA.
+DEPOIS: teste no Samsung, na vertical e girando para os DOIS lados.
+A posição real da barra do Android requer validação no aparelho.
+Supabase e login seguem previstos para 2.01.
