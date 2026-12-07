@@ -1,10 +1,7 @@
-Equilibra 1.10 — correções de rolagem e margens (base: Equilibra 1.09)
+Equilibra 1.11 — correção pontual da faixa superior na paisagem (base: Equilibra 1.10)
 
-Mudanças:
-- Cabeçalho verde volta a rolar naturalmente; apenas faixa branca do menu fica fixa.
-- Faixas começam encostadas, e o fundo branco opaco se estende sobre a região acima do menu na rolagem.
-- Proteção da barra lateral Android na orientação paisagem reduzida de 56px para 48px (validar no Samsung).
-- Orientação retrato, botões, registro de dados e armazenamento local preservados.
+- Remove somente na orientação horizontal a reserva superior artificial de 26px, que aparecia acima do cabeçalho verde e acima do menu branco fixo após rolar.
+- Retrato inalterado; cabeçalho rola e menu permanece sticky.
+- Proteção lateral horizontal de 48px, botões, registros e armazenamento local mantidos.
 
-Antes de publicar, exporte um backup JSON. Faça upload dos 8 arquivos substituindo a versão anterior.
-Teste no aparelho com rolagem vertical e nas duas rotações horizontais.
+Antes de substituir os 8 arquivos no GitHub, exporte um backup JSON da versão atual. Teste no Samsung na horizontal, com e sem rolagem e nas duas rotações.
