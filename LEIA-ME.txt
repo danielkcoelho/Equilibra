@@ -1,7 +1,8 @@
-Equilibra 1.11 — correção pontual da faixa superior na paisagem (base: Equilibra 1.10)
+Equilibra 1.12 — correção pontual dos limites de faixas no gráfico de peso (base: 1.11)
 
-- Remove somente na orientação horizontal a reserva superior artificial de 26px, que aparecia acima do cabeçalho verde e acima do menu branco fixo após rolar.
-- Retrato inalterado; cabeçalho rola e menu permanece sticky.
-- Proteção lateral horizontal de 48px, botões, registros e armazenamento local mantidos.
+- Os quatro valores dos eixos verticais coincidem com os limites das faixas de cores, calculados com a massa magra de referência e os parâmetros em Ajustes.
+- A mesma escala aparece à esquerda e à direita.
+- Sem referência de composição corporal, o gráfico mantém escala neutra de peso.
+- Nenhuma alteração nas pesagens, exercícios, metas, navegação ou no armazenamento local.
 
-Antes de substituir os 8 arquivos no GitHub, exporte um backup JSON da versão atual. Teste no Samsung na horizontal, com e sem rolagem e nas duas rotações.
+Antes de enviar ao GitHub, exporte um backup JSON. Envie os 8 arquivos extraídos à raiz do repositório.
