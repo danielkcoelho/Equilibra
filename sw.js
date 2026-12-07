@@ -1,5 +1,5 @@
-/* Equilibra 1.09 — cache offline versionado; dados de saúde não armazenados no cache. */
-const CACHE='equilibra-1.09-v1';
+/* Equilibra 1.10 — cache offline versionado; dados de saúde não armazenados no cache. */
+const CACHE='equilibra-1.10-v1';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-32.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));

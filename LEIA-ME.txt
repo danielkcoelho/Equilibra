@@ -1,20 +1,10 @@
-Equilibra 1.09 — ajustes visuais e de orientação (base: Equilibra 1.07)
+Equilibra 1.10 — correções de rolagem e margens (base: Equilibra 1.09)
 
-Publicação: extraia e envie os OITO arquivos para a raiz do MESMO repositório GitHub Pages.
-Não envie o ZIP ou backups JSON com dados pessoais para o GitHub.
+Mudanças:
+- Cabeçalho verde volta a rolar naturalmente; apenas faixa branca do menu fica fixa.
+- Faixas começam encostadas, e o fundo branco opaco se estende sobre a região acima do menu na rolagem.
+- Proteção da barra lateral Android na orientação paisagem reduzida de 56px para 48px (validar no Samsung).
+- Orientação retrato, botões, registro de dados e armazenamento local preservados.
 
-Mudanças 1.09:
-- Faixa branca opaca atrás dos quatro botões do menu, inclusive durante a rolagem.
-- Altura visual do menu e cabeçalho harmonizada sem aumentar os botões.
-- Espaçamento discretamente maior entre logotipo e marca Equilibra.
-- Correção de áreas seguras laterais SOMENTE na orientação horizontal;
-  considera os dois sentidos de rotação, preservando a largura útil na vertical.
-- Versão atualizada no app, manifesto de cache e controle de atualização.
-- Dados, lógica de registros e compatibilidade do backup preservados.
-
-ANTES de publicar: exporte backup JSON da 1.07. Não desinstale o PWA.
-DEPOIS: teste no Samsung, na vertical e girando para os DOIS lados.
-A posição real da barra do Android requer validação no aparelho.
-Supabase e login seguem previstos para 2.01.
-
-1.09: corrige união de faixas fixas e proteção lateral Android na orientação horizontal. Testar no Samsung em ambas rotações.
+Antes de publicar, exporte um backup JSON. Faça upload dos 8 arquivos substituindo a versão anterior.
+Teste no aparelho com rolagem vertical e nas duas rotações horizontais.
