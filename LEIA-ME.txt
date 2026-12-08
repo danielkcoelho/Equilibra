@@ -1,8 +1,3 @@
-Equilibra 1.12 — correção pontual dos limites de faixas no gráfico de peso (base: 1.11)
-
-- Os quatro valores dos eixos verticais coincidem com os limites das faixas de cores, calculados com a massa magra de referência e os parâmetros em Ajustes.
-- A mesma escala aparece à esquerda e à direita.
-- Sem referência de composição corporal, o gráfico mantém escala neutra de peso.
-- Nenhuma alteração nas pesagens, exercícios, metas, navegação ou no armazenamento local.
-
-Antes de enviar ao GitHub, exporte um backup JSON. Envie os 8 arquivos extraídos à raiz do repositório.
+Equilibra 1.13 — menu lateral na paisagem, evolução da corrida nas duas orientações e margem temporal no gráfico de peso.
+Dados locais e chaves de armazenamento preservados.
+Antes de atualizar, exporte um backup JSON. Envie os 8 arquivos extraídos à raiz do repositório.
