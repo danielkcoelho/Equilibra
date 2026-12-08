@@ -1,2 +1,2 @@
-Equilibra 1.19 — eixos da corrida invertidos, distância inteira e espaçamento dos rótulos.
+Equilibra 1.20 — eixos da corrida invertidos, distância inteira e espaçamento dos rótulos.
 Exporte um backup antes de atualizar. Envie os 8 arquivos à raiz do repositório.
