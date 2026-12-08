@@ -1,2 +1,2 @@
-Equilibra 1.17 — eixo direito único no peso, corrida mais larga e logo arredondado.
-Dados locais preservados. Exporte um backup antes de atualizar. Envie os 8 arquivos à raiz do repositório.
+Equilibra 1.19 — eixos da corrida invertidos, distância inteira e espaçamento dos rótulos.
+Exporte um backup antes de atualizar. Envie os 8 arquivos à raiz do repositório.
