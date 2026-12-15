@@ -1,2 +1,3 @@
-Equilibra 1.23 — Datas em dd/mm, sem sobreposição, nos gráficos de musculação e corrida; ano indicado na virada. Corrida com altura reduzida na vertical e horizontal.
-Exporte um backup JSON antes de atualizar. Envie os 8 arquivos à raiz do repositório.
+Equilibra 1.24 — reconstruído diretamente da versão 1.21.
+Cabeçalho e menu preservados. Evolução dos exercícios: musculação e corrida, eixos de data sem sobreposição e corrida compacta.
+Exporte backup JSON antes de atualizar. Envie os 8 arquivos à raiz do repositório.
