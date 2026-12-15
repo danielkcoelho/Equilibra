@@ -1,2 +1,2 @@
-Equilibra 1.22 — gráfico de musculação acima da corrida, com escala de datas compatível e rolagem sincronizada; corrida com 80% da altura na paisagem.
+Equilibra 1.23 — Datas em dd/mm, sem sobreposição, nos gráficos de musculação e corrida; ano indicado na virada. Corrida com altura reduzida na vertical e horizontal.
 Exporte um backup JSON antes de atualizar. Envie os 8 arquivos à raiz do repositório.
