@@ -1,3 +1,5 @@
-Equilibra 1.25 — atualização da versão 1.24.
-Eixo temporal único para musculação e corrida, rolagem sincronizada e musculação compacta.
-Exporte backup JSON antes de atualizar. Envie os 8 arquivos à raiz do repositório.
+Equilibra 1.26 — atualização sobre a versão 1.25.
+Datas diárias (dd/mm) na musculação e corrida, com a mesma escala e rolagem.
+Paisagem: evolução do peso mais baixa e explicação curta no fim; exercícios mais compactos.
+Retrato: peso preservado, musculação com legenda mais próxima; corrida com altura preservada.
+Exporte um backup JSON antes da atualização. Envie os 8 arquivos à raiz do GitHub Pages.
