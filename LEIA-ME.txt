@@ -1,5 +1,6 @@
-Equilibra 1.26 — atualização sobre a versão 1.25.
-Datas diárias (dd/mm) na musculação e corrida, com a mesma escala e rolagem.
-Paisagem: evolução do peso mais baixa e explicação curta no fim; exercícios mais compactos.
-Retrato: peso preservado, musculação com legenda mais próxima; corrida com altura preservada.
-Exporte um backup JSON antes da atualização. Envie os 8 arquivos à raiz do GitHub Pages.
+Equilibra 1.27 — ajustes sobre a versão 1.26.
+
+Peso: explicação ao fim do bloco nas duas orientações; legenda das faixas e rótulos de variação menores.
+Exercícios: musculação mais compacta na vertical e blocos das séries mais baixos na horizontal.
+
+Substituir os 8 arquivos no GitHub Pages. Antes, exportar backup JSON.
